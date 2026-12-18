@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f2fb" />
+    <meta name="description" content="A simple personal income and expense tracker." />
+    <title>Pocket Ledger | Money, in focus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="sidebar-brand" href="#home" aria-label="Pocket Ledger dashboard">
+        <span class="sidebar-logo" aria-hidden="true">P</span>
+        <span class="sidebar-brand-name">POCKET<br /><strong>LEDGER</strong></span>
+      </a>
+      <p class="sidebar-caption">WORKSPACE</p>
+      <nav class="sidebar-nav" aria-label="Dashboard sections">
+        <a class="nav-link is-active" href="#home" aria-current="page" title="Dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="#ledger-title" title="Transactions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /><circle cx="7" cy="6" r="1" /><circle cx="17" cy="12" r="1" /><circle cx="10" cy="18" r="1" /></svg><span>Transactions</span>
+        </a>
+        <a class="nav-link" href="#analytics-section" title="Analytics">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m5 10V4m5 16v-7m5 7V7" /></svg><span>Analytics</span>
+        </a>
+        <a class="nav-link" href="#entry-title" title="Add transaction">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v8m-4-4h8" /></svg><span>Add transaction</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer"><span class="sidebar-footer-mark" aria-hidden="true">●</span><span>Personal finance</span></div>
+    </aside>
+
+    <header class="topbar">
+      <label class="search-field topbar-search">
+        <span class="visually-hidden">Search transactions</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+        <input id="search-input" type="search" placeholder="Search transactions" autocomplete="off" />
+      </label>
+      <div class="topbar-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch color theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" /></svg>
+        </button>
+        <button class="button button-quiet export-button" id="export-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3" /></svg>
+          <span>Export CSV</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="home" class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow" id="today-label">YOUR MONEY, IN FOCUS</p>
+          <h1 id="page-title">A little more clarity.</h1>
+          <p class="intro-copy">Every rupee has a story. Keep yours in view.</p>
+        </div>
+        <div class="month-label"><span class="status-dot" aria-hidden="true"></span><span id="month-label"></span></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Your financial summary">
+        <article class="summary-card balance-card">
+          <div class="summary-label"><span>Available balance</span><span class="summary-symbol" aria-hidden="true">=</span></div>
+          <p class="summary-value" id="balance-total">₹0.00</p>
+          <p class="summary-note">Income minus expenses</p>
+          <div class="balance-lines" aria-hidden="true"></div>
+        </article>
+        <article class="summary-card">
+          <div class="summary-label"><span>Total income</span><span class="summary-symbol income-symbol" aria-hidden="true">↗</span></div>
+          <p class="summary-value" id="income-total">₹0.00</p>
+          <p class="summary-note">Money coming in</p>
+        </article>
+        <article class="summary-card">
+          <div class="summary-label"><span>Total expenses</span><span class="summary-symbol expense-symbol" aria-hidden="true">↘</span></div>
+          <p class="summary-value" id="expense-total">₹0.00</p>
+          <p class="summary-note">Money going out</p>
+        </article>
+      </section>
+
+      <section class="analytics-panel" id="analytics-section" aria-labelledby="analytics-title">
+        <div class="section-heading analytics-heading">
+          <div>
+            <p class="eyebrow">CASH FLOW</p>
+            <h2 id="analytics-title">Income &amp; expenses</h2>
+          </div>
+          <span class="chart-legend"><span class="legend-income"></span>Income <span class="legend-expense"></span>Expenses</span>
+        </div>
+        <div class="monthly-chart" id="monthly-chart" aria-live="polite"></div>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="ledger-section" aria-labelledby="ledger-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR ACTIVITY</p>
+              <h2 id="ledger-title">Transactions <span class="count-badge" id="transaction-count">0</span></h2>
+            </div>
+          </div>
+          <div class="ledger-toolbar">
+            <div class="filter-tabs" role="group" aria-label="Filter transactions">
+              <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="filter-button" type="button" data-filter="income" aria-pressed="false">Income</button>
+              <button class="filter-button" type="button" data-filter="expense" aria-pressed="false">Expenses</button>
+            </div>
+          </div>
+          <div class="transaction-list" id="transaction-list" aria-live="polite" aria-relevant="additions removals text"></div>
+        </section>
+
+        <aside class="side-column" aria-label="Add and review your money">
+          <section class="entry-panel" aria-labelledby="entry-title">
+            <div class="section-heading compact-heading">
+              <div>
+                <p class="eyebrow">MAKE IT COUNT</p>
+                <h2 id="entry-title">New transaction</h2>
+              </div>
+              <span class="entry-mark" aria-hidden="true">+</span>
+            </div>
+            <form id="transaction-form" novalidate>
+              <div class="field-group">
+                <label for="description">Description</label>
+                <input id="description" name="description" type="text" maxlength="60" placeholder="e.g. Weekly groceries" required />
+                <span class="field-error" id="description-error"></span>
+              </div>
+              <div class="form-row">
+                <div class="field-group">
+                  <label for="amount">Amount</label>
+                  <div class="amount-input"><span aria-hidden="true">₹</span><input id="amount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required /></div>
+                  <span class="field-error" id="amount-error"></span>
+                </div>
+                <div class="field-group">
+                  <label for="type">Type</label>
+                  <select id="type" name="type" required>
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field-group">
+                  <label for="category">Category</label>
+                  <select id="category" name="category" required>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Home">Home</option>
+                    <option value="Education">Education</option>
+                    <option value="Health">Health</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Freelance">Freelance</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="date">Date</label>
+                  <input id="date" name="date" type="date" required />
+                </div>
+              </div>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+              <button class="button button-primary submit-button" type="submit">
+                <span class="plus-icon" aria-hidden="true">+</span> Add transaction
+              </button>
+            </form>
+          </section>
+
+          <section class="category-section" aria-labelledby="category-title">
+            <div class="section-heading compact-heading">
+              <div>
+                <p class="eyebrow">SPENDING SNAPSHOT</p>
+                <h2 id="category-title">By category</h2>
+              </div>
+            </div>
+            <div id="category-chart" class="category-chart" aria-live="polite"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="page-footer"><span>Pocket Ledger</span><span>Your data stays in this browser.</span></footer>
+  </body>
+</html>
